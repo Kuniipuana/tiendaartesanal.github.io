@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artes Wayaa — Hilos de Vida</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#FDF5F3',
+              100: '#F9E4DF',
+              200: '#F0C4BA',
+              300: '#E4A090',
+              400: '#D47B65',
+              500: '#C05746',
+              600: '#A34436',
+              700: '#86352A',
+              800: '#6B2A21',
+              900: '#4A1D17',
+            },
+            gold: {
+              50: '#FDF9ED',
+              100: '#F9EECF',
+              200: '#F0DA96',
+              300: '#E5C35E',
+              400: '#D5B13E',
+              500: '#C49A2A',
+              600: '#A47A20',
+              700: '#845D1A',
+              800: '#6B4A18',
+              900: '#5A3D17',
+            },
+            teal: {
+              50: '#EDF7F9',
+              100: '#D0ECF1',
+              200: '#A1D8E3',
+              300: '#64BFCB',
+              400: '#2E889E',
+              500: '#257285',
+              600: '#1D5B6B',
+              700: '#1A4B57',
+              800: '#173C45',
+              900: '#133238',
+            },
+            neutral: {
+              50: '#FAF5EE',
+              100: '#F5EDE0',
+              200: '#E8DBC4',
+              300: '#D4C4A0',
+              400: '#B5A078',
+              500: '#9A845F',
+              600: '#7D6B4D',
+              700: '#5E503C',
+              800: '#3D3228',
+              900: '#2A2118',
+            }
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Montserrat', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Playfair Display', serif; }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .fade-up { animation: fadeUp 0.8s ease-out forwards; }
+    .fade-up-delay-1 { animation: fadeUp 0.8s ease-out 0.15s forwards; opacity: 0; }
+    .fade-up-delay-2 { animation: fadeUp 0.8s ease-out 0.3s forwards; opacity: 0; }
+    .fade-up-delay-3 { animation: fadeUp 0.8s ease-out 0.45s forwards; opacity: 0; }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+    .float-anim-delay { animation: float 4s ease-in-out 1s infinite; }
+    .spin-slow { animation: spin-slow 20s linear infinite; }
+
+    .wayuu-stripe {
+      background: repeating-linear-gradient(
+        90deg,
+        #C05746 0px, #C05746 6px,
+        #D5B13E 6px, #D5B13E 12px,
+        #2E889E 12px, #2E889E 18px,
+        #E8DBC4 18px, #E8DBC4 24px
+      );
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    .product-card:hover {
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.12);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF5EE; }
+    ::-webkit-scrollbar-thumb { background: #C05746; border-radius: 3px; }
+
+    .cart-badge {
+      position: absolute; top: -6px; right: -6px;
+      width: 18px; height: 18px;
+      background: #C05746; border-radius: 9999px;
+      font-size: 10px; color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 600;
+    }
+
+    .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+    .mobile-menu.open { transform: translateX(0); }
+
+    .toast { transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .img-mask-wave {
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #C05746, #D5B13E, #2E889E);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 antialiased">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-300" style="background: rgba(250,245,238,0.92); backdrop-filter: blur(14px);">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <!-- Logo real -->
+      <a href="#" class="flex items-center gap-3">
+        <img src="https://z-cdn-media.chatglm.cn/files/d7c7281f-e526-4204-96fa-76637b5797f1.png?auth_key=1880019339-8082c2b5488b4dfa890534702099971c-0-b8e36e5e32a1adb2cf33b9a07e6cb15b" alt="Artes Wayaa Logo" class="h-12 w-auto">
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#productos" class="text-sm font-medium text-neutral-700 hover:text-brand-500 transition-colors">Productos</a>
+        <a href="#historia" class="text-sm font-medium text-neutral-700 hover:text-brand-500 transition-colors">Historia</a>
+        <a href="#proceso" class="text-sm font-medium text-neutral-700 hover:text-brand-500 transition-colors">Proceso</a>
+        <a href="#testimonios" class="text-sm font-medium text-neutral-700 hover:text-brand-500 transition-colors">Testimonios</a>
+        <a href="#contacto" class="text-sm font-medium text-neutral-700 hover:text-brand-500 transition-colors">Contacto</a>
+      </div>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-4">
+        <button class="relative p-2 hover:bg-brand-50 rounded-full transition-colors" onclick="showToast('Carrito vacío por ahora')">
+          <iconify-icon icon="lucide:shopping-bag" width="20" class="text-neutral-700"></iconify-icon>
+          <span class="cart-badge" id="cartCount" style="display:none;">0</span>
+        </button>
+        <button class="hidden md:flex items-center gap-2 bg-brand-500 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-lg shadow-brand-500/20">
+          <iconify-icon icon="lucide:user" width="16"></iconify-icon>
+          Mi cuenta
+        </button>
+        <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+          <iconify-icon icon="lucide:menu" width="24" class="text-neutral-900"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full bg-neutral-50 z-[60] shadow-2xl p-8">
+    <div class="flex justify-between items-center mb-10">
+      <img src="https://z-cdn-media.chatglm.cn/files/d7c7281f-e526-4204-96fa-76637b5797f1.png?auth_key=1880019339-8082c2b5488b4dfa890534702099971c-0-b8e36e5e32a1adb2cf33b9a07e6cb15b" alt="Logo" class="h-10 w-auto">
+      <button onclick="toggleMobileMenu()" class="p-2 hover:bg-brand-50 rounded-full transition-colors">
+        <iconify-icon icon="lucide:x" width="22"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex flex-col gap-6">
+      <a href="#productos" onclick="toggleMobileMenu()" class="text-lg font-medium text-neutral-800 hover:text-brand-500 transition-colors">Productos</a>
+      <a href="#historia" onclick="toggleMobileMenu()" class="text-lg font-medium text-neutral-800 hover:text-brand-500 transition-colors">Historia</a>
+      <a href="#proceso" onclick="toggleMobileMenu()" class="text-lg font-medium text-neutral-800 hover:text-brand-500 transition-colors">Proceso</a>
+      <a href="#testimonios" onclick="toggleMobileMenu()" class="text-lg font-medium text-neutral-800 hover:text-brand-500 transition-colors">Testimonios</a>
+      <a href="#contacto" onclick="toggleMobileMenu()" class="text-lg font-medium text-neutral-800 hover:text-brand-500 transition-colors">Contacto</a>
+      <div class="wayuu-stripe h-0.5 w-full my-2 rounded-full"></div>
+      <button class="flex items-center justify-center gap-2 bg-brand-500 text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-brand-600 transition-all">
+        <iconify-icon icon="lucide:user" width="16"></iconify-icon>
+        Mi cuenta
+      </button>
+    </div>
+  </div>
+  <div id="menuOverlay" class="fixed inset-0 bg-black/30 z-[55] hidden" onclick="toggleMobileMenu()"></div>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="relative min-h-[700px] h-screen flex items-center justify-center overflow-hidden">
+    <!-- Beach background image -->
+    <img src="https://z-cdn-media.chatglm.cn/files/1865a3f5-6b8f-4811-82d8-c8b7aa96911b.png?auth_key=1880019339-2853ee7df03648b3a90f682558f6f2d1-0-541c9842cf286761af63e7d44be15651" alt="Playa de La Guajira" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(42,33,24,0.55), rgba(42,33,24,0.25) 50%, rgba(42,33,24,0.70));"></div>
+    
+    <!-- Wayuu stripe top -->
+    <div class="wayuu-stripe absolute top-0 left-0 right-0 h-1 z-10"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+      <div class="fade-up">
+        <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-6 border border-white/10">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          Hecho a mano en La Guajira
+        </span>
+      </div>
+      <h1 class="fade-up-delay-1 font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.05] tracking-tight mb-6">
+        Artes Wayaa<br>
+        <span class="text-gold-300">Hilos de Vida</span>
+      </h1>
+      <p class="fade-up-delay-2 text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-10">
+        Cada mochila es un universo tejido. Descubre la tradición Wayuu, donde cada hilo lleva la memoria ancestral del desierto y el mar Caribe.
+      </p>
+      <div class="fade-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#productos" class="bg-brand-500 text-white px-8 py-4 rounded-full text-sm font-semibold hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-xl shadow-brand-500/30 flex items-center gap-2">
+          Ver colección
+          <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+        </a>
+        <a href="#historia" class="bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-full text-sm font-semibold hover:bg-white/20 hover:-translate-y-0.5 transition-all duration-150 border border-white/20 flex items-center gap-2">
+          <iconify-icon icon="lucide:play-circle" width="18"></iconify-icon>
+          Nuestra historia
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 float-anim">
+      <span class="text-white/50 text-[10px] uppercase tracking-widest">Scroll</span>
+      <iconify-icon icon="lucide:chevron-down" width="18" class="text-white/50"></iconify-icon>
+    </div>
+  </section>
+
+  <!-- ===================== STATS BAR ===================== -->
+  <section class="bg-white border-b border-neutral-200">
+    <div class="wayuu-stripe h-1"></div>
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <p class="font-display text-3xl md:text-4xl font-bold text-brand-500">40+</p>
+        <p class="text-sm text-neutral-500 mt-1 font-medium">Artesanas colaboradoras</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl md:text-4xl font-bold text-gold-400">100%</p>
+        <p class="text-sm text-neutral-500 mt-1 font-medium">Hecho a mano</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl md:text-4xl font-bold text-teal-400">10+</p>
+        <p class="text-sm text-neutral-500 mt-1 font-medium">Años de tradición</p>
+      </div>
+      <div>
+        <p class="font-display text-3xl md:text-4xl font-bold text-brand-500">1k+</p>
+        <p class="text-sm text-neutral-500 mt-1 font-medium">Clientes felices</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTOS DESTACADOS ===================== -->
+  <section id="productos" class="py-24 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-500">Colección</span>
+          <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3">Nuestras mochilas</h2>
+          <p class="text-neutral-500 mt-4 text-lg leading-relaxed max-w-xl">Piezas únicas, tejidas a mano. Cada mochila lleva un Kanaas — un patrón ancestral con significado espiritual.</p>
+        </div>
+        <a href="#" class="mt-4 md:mt-0 flex items-center gap-2 text-brand-500 font-semibold text-sm hover:gap-3 transition-all">
+          Ver toda la tienda <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+        </a>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="flex flex-wrap gap-3 mb-10" id="filterTabs">
+        <button class="filter-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-500 text-white" onclick="filterProducts('all', this)">Todas</button>
+        <button class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-neutral-700 hover:bg-brand-50 border border-neutral-200" onclick="filterProducts('mochila', this)">Mochilas</button>
+        <button class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-neutral-700 hover:bg-brand-50 border border-neutral-200" onclick="filterProducts('hamaca', this)">Hamacas</button>
+        <button class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-neutral-700 hover:bg-brand-50 border border-neutral-200" onclick="filterProducts('accesorio', this)">Accesorios</button>
+      </div>
+
+      <!-- Products grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="productsGrid">
+
+        <!-- Product 1 — Mochila real -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="mochila">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://z-cdn-media.chatglm.cn/files/6e2b538f-72f2-4082-9960-75e4a5870fc9.png?auth_key=1880019339-25ae260a01e84b22ba723150de4e3039-0-46546e54fa271a8b6ee0b9672f2e8db3" alt="Mochila Wayuu colorida" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Única pieza</span>
+            </div>
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-brand-500 mb-1">Mochila</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Mochila Kanaas Arcoíris</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Patrón geométrico tradicional con franjas multicolor</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-xl font-bold text-neutral-900">$110.000</span>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 — del set de 4 -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="mochila">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://www.amaranta.co/cdn/shop/files/AmarantaShopify-15_f5546f15-cf1d-4910-9edf-ab0af75bf4fc.jpg?v=1754033077&width=5000" alt="Colección mochilas" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <div class="absolute top-4 left-4">
+              <span class="bg-gold-400 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Destacado</span>
+            </div>
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-brand-500 mb-1">Mochila</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Mochila Susu Terracota</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Diseño en tonos tierra con figuras decorativas</p>
+            <div class="flex items-center justify-between mt-4">
+              <div>
+                <span class="text-xl font-bold text-neutral-900">$175.000</span>
+                <span class="text-sm text-neutral-300 line-through ml-2">$210.000</span>
+              </div>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 — Lifestyle bag on stones -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="mochila">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://esaop9cg64h.exactdn.com/wp-content/uploads/4B100JRYY-mochilas-guajiras-para-mujer.jpg?strip=all" alt="Mochila en piedra" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-brand-500 mb-1">Mochila</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Mochila Ka'ulaya Sol</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Tejido vibrante de figuras, con borlas artesanales</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-xl font-bold text-neutral-900">$108.000</span>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 — Hamaca -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="hamaca">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgfFYD515XF_KgZG3w9GYj7Mvx3tZQRZKbEprnPu6D_YfhY06QlyRxsfI5JoiTv0Tr8B5RTcjLbnu8n32mLyqKHvTUpkHq1ClL2tKvy33HyQ-nzkcMCjW09aYm3W_g8gdZPSS7kdj0CynM/s400/Chichirro+blanco.JPG" alt="Chinchorro Wayuu" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <div class="absolute top-4 left-4">
+              <span class="bg-teal-400 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Nuevo</span>
+            </div>
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-teal-400 mb-1">Hamaca</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Chinchorro Caribe</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Hamaca tejida a mano de tono beige</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-xl font-bold text-neutral-900">$320.000</span>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 — Accesorio -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="accesorio">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://accesoriosberaca.com/wp-content/uploads/2023/11/image_6483441-4.jpg" alt="Pulseras Wayuu" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-gold-400 mb-1">Accesorio</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Set Pulseras Wale'kerü</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Conjunto de 4 pulseras con patrones</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-xl font-bold text-neutral-900">$34.000</span>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 — Mochila -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="mochila">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS98VFLcuj8Td3E1xM_HoGdn4ECMa-0v_m4lw&s" alt="Mochila Wayuu Índigo" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-brand-500 mb-1">Mochila</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Mochila Mma Índigo</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Diseño angular en tonos azules profundos y blanco</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-xl font-bold text-neutral-900">$165.000</span>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 — Accesorio -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="accesorio">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://artesaniaselperendengue.com/wp-content/uploads/2020/08/14-01.jpg" alt="Sombrero Wayuu" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">-15%</span>
+            </div>
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-gold-400 mb-1">Accesorio</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Sombrero wayuu</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Sombrero decoradas con borlas coloridas</p>
+            <div class="flex items-center justify-between mt-4">
+              <div>
+                <span class="text-xl font-bold text-neutral-900">$45.000</span>
+                <span class="text-sm text-neutral-300 line-through ml-2">$85.000</span>
+              </div>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 — Hamaca -->
+        <div class="product-card bg-white rounded-3xl overflow-hidden transition-all duration-300 group shadow-sm border border-neutral-100" data-category="hamaca">
+          <div class="relative aspect-square overflow-hidden bg-neutral-100">
+            <img src="https://i.pinimg.com/736x/94/de/4e/94de4ecf29e80f98cea2bd1888a16386.jpg" alt="Chinchorro" class="product-img w-full h-full object-cover transition-transform duration-500">
+            <button class="absolute top-4 right-4 w-9 h-9 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors shadow-sm" onclick="toggleLike(this)">
+              <iconify-icon icon="lucide:heart" width="16" class="text-neutral-600"></iconify-icon>
+            </button>
+          </div>
+          <div class="p-5">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-teal-400 mb-1">Hamaca</p>
+            <h3 class="font-display text-lg font-semibold tracking-tight">Chinchorro A'ünü</h3>
+            <p class="text-neutral-400 text-sm mt-1 line-clamp-2">Chinchorro colorido con tonos azules y blanco</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-xl font-bold text-neutral-900">$280.000</span>
+              <button class="bg-brand-500 text-white p-2.5 rounded-full hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-md shadow-brand-500/20" onclick="addToCart()">
+                <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORIA / CULTURA ===================== -->
+  <section id="historia" class="py-24 bg-white relative overflow-hidden">
+    <div class="wayuu-stripe absolute top-0 left-0 right-0 h-1"></div>
+    <!-- Decorative blur -->
+    <div class="absolute -top-20 -left-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-teal-400/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-20 items-center">
+        <!-- Image side — Lifestyle images -->
+        <div class="lg:w-1/2 relative">
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Main image -->
+            <div class="col-span-2 rounded-3xl overflow-hidden shadow-xl">
+              <img src="https://miredvista.co/wp-content/uploads/2021/11/Homenaje-a-artesanas-wayuu100.jpg" alt="Artesanía Wayuu" class="w-full aspect-[16/10] object-cover">
+            </div>
+            <!-- Small images -->
+            <div class="rounded-2xl overflow-hidden shadow-lg">
+              <img src="https://z-cdn-media.chatglm.cn/files/6e2b538f-72f2-4082-9960-75e4a5870fc9.png?auth_key=1880019339-25ae260a01e84b22ba723150de4e3039-0-46546e54fa271a8b6ee0b9672f2e8db3" alt="Mochila Wayuu detalle" class="w-full aspect-square object-cover">
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-lg">
+              <img src="https://www.eswayuu.com/wp-content/uploads/2022/03/Bolso-wayuu-blanco-con-asa-coral-caqui-y-verde-1200px-300x300.webp" alt="Colección mochilas" class="w-full aspect-square object-cover">
+            </div>
+          </div>
+
+          <!-- Floating card -->
+          <div class="absolute -bottom-4 right-4 md:right-8 glass-card rounded-2xl p-5 shadow-xl max-w-[240px] float-anim">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center">
+                <iconify-icon icon="lucide:heart-handshake" width="20" class="text-brand-500"></iconify-icon>
+              </div>
+              <span class="text-sm font-semibold text-neutral-900">Comercio justo</span>
+            </div>
+            <p class="text-xs text-neutral-500 leading-relaxed">Cada compra apoya directamente a las comunidades Wayuu de La Guajira.</p>
+          </div>
+        </div>
+
+        <!-- Text side -->
+        <div class="lg:w-1/2">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-500">Nuestra Historia</span>
+          <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3 leading-[1.1]">El tejido es la<br>memoria del pueblo</h2>
+          <div class="wayuu-stripe h-1 w-16 rounded-full my-6"></div>
+          <p class="text-neutral-600 text-lg leading-relaxed mb-6">
+            Para el pueblo Wayuu, el tejido no es solo una artesanía es un lenguaje ancestral. Cada patrón, llamado <strong class="text-neutral-900">Kanaas</strong>, representa elementos de la naturaleza, sueños y tradiciones de la cultura.
+          </p>
+          <p class="text-neutral-600 text-lg leading-relaxed mb-8">
+            La leyenda de <strong class="text-neutral-900">Wale'kerü</strong>, la araña que enseñó a las mujeres Wayuu a tejer, vive en cada tejido. Las artesanas aprenden desde niñas, transmitiendo este conocimiento de generación en generación.
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:hand-heart" width="20" class="text-brand-500"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Hecho a mano</h4>
+                <p class="text-xs text-neutral-400 mt-1">Cada pieza es única e irrepetible</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gold-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:leaf" width="20" class="text-gold-500"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Materiales naturales</h4>
+                <p class="text-xs text-neutral-400 mt-1">Fibras y lanas naturales</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:users" width="20" class="text-teal-400"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Comercio justo</h4>
+                <p class="text-xs text-neutral-400 mt-1">Pago justo a las artesanas</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:globe" width="20" class="text-brand-500"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">Envío a nivel nacional y internacional</h4>
+                <p class="text-xs text-neutral-400 mt-1">Llevamos La Guajira al mundo</p>
+              </div
+            </div>
+          </div>
+
+          <a href="#proceso" class="inline-flex items-center gap-2 bg-brand-500 text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-lg shadow-brand-500/20">
+            Conocer el proceso
+            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BANNER IMAGEN FULLWIDTH ===================== -->
+  <section class="relative h-[400px] md:h-[500px] overflow-hidden">
+    <img src="https://cdn.baquianos.com/img/blog/2019/22/cabo-de-la-vela-7og.jpg" alt="Playa La Guajira" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(42,33,24,0.75), rgba(42,33,24,0.3), transparent);"></div>
+    <div class="relative z-10 h-full flex items-center">
+      <div class="max-w-7xl mx-auto px-6 w-full">
+        <div class="max-w-lg">
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold-300">Desde La Guajira</span>
+          <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3 text-white leading-[1.1]">Donde el desierto abraza el mar</h2>
+          <p class="text-white/70 mt-4 text-lg leading-relaxed">Nuestras piezas nacen en esta tierra mágica, entre rancherías y la brisa del Caribe.</p>
+          <a href="#productos" class="inline-flex items-center gap-2 bg-brand-500 text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-brand-400 hover:-translate-y-0.5 transition-all duration-150 shadow-xl shadow-brand-500/30 mt-6">
+            Explorar
+            <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESO ===================== -->
+  <section id="proceso" class="py-24 bg-neutral-900 text-white relative overflow-hidden">
+    <div class="wayuu-stripe absolute top-0 left-0 right-0 h-1"></div>
+    <!-- Decorative logo spin -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] spin-slow pointer-events-none">
+      <img src="https://z-cdn-media.chatglm.cn/files/d7c7281f-e526-4204-96fa-76637b5797f1.png?auth_key=1880019339-8082c2b5488b4dfa890534702099971c-0-b8e36e5e32a1adb2cf33b9a07e6cb15b" alt="" class="w-[500px] h-[500px]">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center mb-16">
+        <span class="text-xs font-semibold uppercase tracking-widest text-gold-400">El Proceso</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3 text-white">De las manos a tu hogar</h2>
+        <p class="text-white/50 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">Cada pieza recorre un camino de dedicación, tradición y amor antes de llegar a ti.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center group">
+          <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-brand-500/20 group-hover:border-brand-500/30 transition-all duration-300">
+            <iconify-icon icon="lucide:pen-tool" width="28" class="text-brand-300"></iconify-icon>
+          </div>
+          <div class="wayuu-stripe h-0.5 w-8 rounded-full mx-auto mb-4"></div>
+          <h3 class="font-display text-xl font-semibold mb-2">1. Diseño</h3>
+          <p class="text-white/40 text-sm leading-relaxed">La artesana visualiza el Kanaas, el patrón ancestral que dará vida a la pieza.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-gold-400/20 group-hover:border-gold-400/30 transition-all duration-300">
+            <iconify-icon icon="lucide:palette" width="28" class="text-gold-300"></iconify-icon>
+          </div>
+          <div class="wayuu-stripe h-0.5 w-8 rounded-full mx-auto mb-4"></div>
+          <h3 class="font-display text-xl font-semibold mb-2">2. Teñido</h3>
+          <p class="text-white/40 text-sm leading-relaxed">Los hilos se tiñen con colores vibrantes que reflejan el paisaje guajiro.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-teal-400/20 group-hover:border-teal-400/30 transition-all duration-300">
+            <iconify-icon icon="lucide:hand" width="28" class="text-teal-300"></iconify-icon>
+          </div>
+          <div class="wayuu-stripe h-0.5 w-8 rounded-full mx-auto mb-4"></div>
+          <h3 class="font-display text-xl font-semibold mb-2">3. Tejido</h3>
+          <p class="text-white/40 text-sm leading-relaxed">Semanas de trabajo dedicado donde cada puntada lleva intención y tradición.</p>
+        </div>
+        <div class="text-center group">
+          <div class="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-brand-500/20 group-hover:border-brand-500/30 transition-all duration-300">
+            <iconify-icon icon="lucide:package-check" width="28" class="text-brand-300"></iconify-icon>
+          </div>
+          <div class="wayuu-stripe h-0.5 w-8 rounded-full mx-auto mb-4"></div>
+          <h3 class="font-display text-xl font-semibold mb-2">4. Entrega</h3>
+          <p class="text-white/40 text-sm leading-relaxed">Llega a tus manos con la energía y la historia de la mujer que la creó.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIOS ===================== -->
+  <section id="testimonios" class="py-24 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs font-semibold uppercase tracking-widest text-brand-500">Testimonios</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3">Voces de nuestra comunidad</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-3xl p-8 hover:shadow-xl transition-all duration-300 border border-neutral-100">
+          <div class="flex gap-1 mb-5">
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+          </div>
+          <p class="text-neutral-600 leading-relaxed mb-6">"Mi mochila es una obra de arte. Puedo sentir la historia y el amor en cada puntada. La calidad es increíble y los colores son aún más bonitos en persona."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center">
+              <span class="text-sm font-semibold text-brand-600">CM</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Carolina Méndez</p>
+              <p class="text-xs text-neutral-400">Bogotá, Colombia</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-8 hover:shadow-xl transition-all duration-300 border border-neutral-100">
+          <div class="flex gap-1 mb-5">
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+          </div>
+          <p class="text-neutral-600 leading-relaxed mb-6">"Compré un chinchorro y una mochila como regalo. El empaque era precioso y llegó perfecto. Me encanta saber que apoyó a las artesanas directamente."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center">
+              <span class="text-sm font-semibold text-teal-500">DL</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Diego López</p>
+              <p class="text-xs text-neutral-400">Madrid, España</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-8 hover:shadow-xl transition-all duration-300 border border-neutral-100">
+          <div class="flex gap-1 mb-5">
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+            <iconify-icon icon="lucide:star" width="16" class="text-gold-400"></iconify-icon>
+          </div>
+          <p class="text-neutral-600 leading-relaxed mb-6">"Las pulseras son mis favoritas. Llevo la historia Wayuu en mis muñecas cada día. La atención al cliente fue excepcional, resolvieron todas mis dudas."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center">
+              <span class="text-sm font-semibold text-gold-600">MR</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">María Rodríguez</p>
+              <p class="text-xs text-neutral-400">Ciudad de México</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER / CTA ===================== -->
+  <section class="py-24 bg-white relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-gold-400/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="relative bg-neutral-900 rounded-[2rem] overflow-hidden p-10 md:p-16">
+        <div class="wayuu-stripe absolute top-0 left-0 right-0 h-1"></div>
+        <div class="wayuu-stripe absolute bottom-0 left-0 right-0 h-1"></div>
+        
+        <!-- Logo watermark -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none spin-slow">
+          <img src="https://z-cdn-media.chatglm.cn/files/d7c7281f-e526-4204-96fa-76637b5797f1.png?auth_key=1880019339-8082c2b5488b4dfa890534702099971c-0-b8e36e5e32a1adb2cf33b9a07e6cb15b" alt="" class="w-[400px] h-[400px]">
+        </div>
+
+        <div class="relative z-10 text-center max-w-2xl mx-auto">
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold-400">Únete a la comunidad</span>
+          <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3 text-white">Recibe historias,<br>no solo productos</h2>
+          <p class="text-white/50 mt-4 text-lg leading-relaxed">Suscríbete y recibe un 10% de descuento en tu primera compra, además de historias sobre la cultura Wayuu.</p>
+          
+          <form id="newsletterForm" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleNewsletter(event)">
+            <input type="email" placeholder="Tu correo electrónico" required class="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition-all">
+            <button type="submit" class="bg-brand-500 text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-brand-400 hover:-translate-y-0.5 transition-all duration-150 shadow-lg shadow-brand-500/30 whitespace-nowrap">
+              Suscribirme
+            </button>
+          </form>
+          <p id="newsletterMsg" class="text-gold-300 text-sm mt-3 hidden"></p>
+          <p class="text-white/20 text-xs mt-4">Solo historias que valen la pena compartir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section id="contacto" class="py-24 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-20">
+        <!-- Info -->
+        <div class="lg:w-1/2">
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-500">Contacto</span>
+          <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-3">Cuéntanos<br>tu historia</h2>
+          <div class="wayuu-stripe h-1 w-16 rounded-full my-6"></div>
+          <p class="text-neutral-500 text-lg leading-relaxed mb-8">¿Tienes un pedido especial? ¿Quieres una pieza personalizada? Nos encantaría escucharte.</p>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:map-pin" width="20" class="text-brand-500"></iconify-icon>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">Ubicación</p>
+                <p class="text-sm text-neutral-400">Riohacha, La Guajira, Colombia</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:mail" width="20" class="text-gold-500"></iconify-icon>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">Email</p>
+                <p class="text-sm text-neutral-400">hola@arteswayaa.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="lucide:phone" width="20" class="text-teal-400"></iconify-icon>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">WhatsApp</p>
+                <p class="text-sm text-neutral-400">+57 304 682 2803</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-3 mt-8">
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-200 text-neutral-600">
+              <iconify-icon icon="lucide:instagram" width="18"></iconify-icon>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-200 text-neutral-600">
+              <iconify-icon icon="lucide:facebook" width="18"></iconify-icon>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-200 text-neutral-600">
+              <iconify-icon icon="lucide:twitter" width="18"></iconify-icon>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all duration-200 text-neutral-600">
+              <iconify-icon icon="lucide:youtube" width="18"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="lg:w-1/2">
+          <form id="contactForm" class="bg-white rounded-3xl p-8 md:p-10 shadow-lg border border-neutral-100" onsubmit="handleContact(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-2 block">Nombre</label>
+                <input type="text" required class="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-5 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all" placeholder="Tu nombre">
+              </div>
+              <div>
+                <label class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-2 block">Email</label>
+                <input type="email" required class="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-5 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all" placeholder="tu@email.com">
+              </div>
+            </div>
+            <div class="mb-5">
+              <label class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-2 block">Asunto</label>
+              <select class="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-5 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all text-neutral-500">
+                <option>Pedido personalizado</option>
+                <option>Consulta de producto</option>
+                <option>Colaboración</option>
+                <option>Mayorista</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-2 block">Mensaje</label>
+              <textarea rows="4" required class="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-5 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all resize-none" placeholder="Cuéntanos qué necesitas..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-brand-500 text-white py-4 rounded-full text-sm font-semibold hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-150 shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+              Enviar mensaje
+              <iconify-icon icon="lucide:send" width="16"></iconify-icon>
+            </button>
+            <p id="contactMsg" class="text-center text-brand-500 text-sm mt-3 hidden"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-neutral-900 text-white pt-16 pb-8">
+    <div class="wayuu-stripe h-1 mb-16"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <img src="https://z-cdn-media.chatglm.cn/files/d7c7281f-e526-4204-96fa-76637b5797f1.png?auth_key=1880019339-8082c2b5488b4dfa890534702099971c-0-b8e36e5e32a1adb2cf33b9a07e6cb15b" alt="Artes Wayaa" class="h-16 w-auto mb-4">
+          <p class="text-white/40 text-sm leading-relaxed">Artesanía Wayuu auténtica. Hecho a mano con amor y tradición en La Guajira, Colombia.</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all duration-200">
+              <iconify-icon icon="lucide:instagram" width="16" class="text-white/50"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all duration-200">
+              <iconify-icon icon="lucide:facebook" width="16" class="text-white/50"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all duration-200">
+              <iconify-icon icon="lucide:twitter" width="16" class="text-white/50"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-sm uppercase tracking-wider mb-4 text-white/70">Tienda</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-white/40 text-sm hover:text-brand-300 transition-colors">Mochilas</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-brand-300 transition-colors">Hamacas</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-brand-300 transition-colors">Accesorios</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-brand-300 transition-colors">Novedades</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-sm uppercase tracking-wider mb-4 text-white/70">Información</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-white/40 text-sm hover:text-gold-300 transition-colors">Sobre nosotros</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-gold-300 transition-colors">Cultura Wayuu</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-gold-300 transition-colors">Comercio justo</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-gold-300 transition-colors">Preguntas frecuentes</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-gold-300 transition-colors">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-sm uppercase tracking-wider mb-4 text-white/70">Ayuda</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-white/40 text-sm hover:text-teal-300 transition-colors">Envíos y entregas</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-teal-300 transition-colors">Devoluciones</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-teal-300 transition-colors">Cuidado de piezas</a></li>
+            <li><a href="#" class="text-white/40 text-sm hover:text-teal-300 transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/20 text-xs">© 2025 Artes Wayaa — Hilos de Vida. Todos los derechos reservados. Hecho con ❤ en La Guajira.</p>
+        <div class="flex items-center gap-4">
+          <span class="text-white/20 text-xs">Pagos seguros:</span>
+          <div class="flex gap-2">
+            <span class="bg-white/5 border border-white/10 rounded-md px-2 py-1 text-[10px] text-white/30 font-medium">VISA</span>
+            <span class="bg-white/5 border border-white/10 rounded-md px-2 py-1 text-[10px] text-white/30 font-medium">PayPal</span>
+            <span class="bg-white/5 border border-white/10 rounded-md px-2 py-1 text-[10px] text-white/30 font-medium">Nequi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="toast fixed bottom-6 right-6 z-[70] bg-neutral-900 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+    <div class="w-8 h-8 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+      <iconify-icon icon="lucide:check" width="16" class="text-brand-300"></iconify-icon>
+    </div>
+    <span id="toastMsg" class="text-sm"></span>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.boxShadow = window.scrollY > 50 ? '0 1px 3px rgba(0,0,0,0.06)' : 'none';
+    });
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+      document.getElementById('menuOverlay').classList.toggle('hidden');
+    }
+
+    // Cart
+    let cartCount = 0;
+    function addToCart() {
+      cartCount++;
+      const badge = document.getElementById('cartCount');
+      badge.textContent = cartCount;
+      badge.style.display = 'flex';
+      showToast('Producto añadido al carrito 🛍️');
+    }
+
+    // Like
+    function toggleLike(btn) {
+      const icon = btn.querySelector('iconify-icon');
+      const isLiked = icon.style.color === 'rgb(192, 87, 70)';
+      if (!isLiked) {
+        icon.style.color = '#C05746';
+        btn.style.background = 'rgba(192,87,70,0.1)';
+        showToast('Añadido a favoritos ❤️');
+      } else {
+        icon.style.color = '';
+        btn.style.background = '';
+      }
+    }
+
+    // Filter
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.remove('bg-brand-500', 'text-white', 'border-brand-500');
+        tab.classList.add('bg-white', 'text-neutral-700', 'border-neutral-200');
+      });
+      btn.classList.remove('bg-white', 'text-neutral-700', 'border-neutral-200');
+      btn.classList.add('bg-brand-500', 'text-white', 'border-brand-500');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = '';
+          card.style.animation = 'fadeUp 0.5s ease-out forwards';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Toast
+    let toastTimeout;
+    function showToast(msg) {
+      clearTimeout(toastTimeout);
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Newsletter
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const msg = document.getElementById('newsletterMsg');
+      msg.textContent = '🎉 ¡Gracias! Revisa tu correo para confirmar tu suscripción.';
+      msg.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => msg.classList.add('hidden'), 5000);
+    }
+
+    // Contact
+    function handleContact(e) {
+      e.preventDefault();
+      const msg = document.getElementById('contactMsg');
+      msg.textContent = '✅ Mensaje enviado. Te responderemos pronto.';
+      msg.classList.remove('hidden');
+      e.target.reset();
+      showToast('Mensaje enviado correctamente');
+      setTimeout(() => msg.classList.add('hidden'), 5000);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeUp 0.8s ease-out forwards';
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('section').forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
